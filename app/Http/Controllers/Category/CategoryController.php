@@ -13,7 +13,7 @@ class CategoryController extends Controller
 {
     use JsonApiResponse;
 
-    public function __construct(protected Category $model, protected GenerateSlugService $generateSlug) {}
+    public function __construct(protected Category $model) {}
 
     public function index()
     {

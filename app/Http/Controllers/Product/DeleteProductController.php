@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Log;
 
 class DeleteProductController extends Controller
 {
-   use JsonApiResponse;
+    use JsonApiResponse;
 
     public function __construct(protected Product $model) {}
 

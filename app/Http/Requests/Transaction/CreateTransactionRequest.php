@@ -31,7 +31,7 @@ class CreateTransactionRequest extends FormRequest
         return [
             'transaction_date' => 'required|date',
             'transaction_type' => 'required|in:inbound,outbound',
-            'supplier_id' => 'required|exists:suppliers,id',
+            'supplier_id' => 'nullable|exists:suppliers,id',
             'products' => 'required|array',
             'products.*.product_id' => 'required|exists:products,id',
             'products.*.quantity' => 'required|integer|min:1',
@@ -47,6 +47,7 @@ class CreateTransactionRequest extends FormRequest
             'transaction_date.date' => 'Tanggal transaksi tidak valid',
             'transaction_type.required' => 'Jenis transaksi wajib diisi',
             'transaction_type.in' => 'Jenis transaksi tidak valid',
+            'supplier_id.exists' => 'Supplier tidak valid',
             'products.required' => 'Produk wajib diisi',
             'products.array' => 'Produk tidak valid',
             'products.*.product_id.required' => 'Produk wajib diisi',

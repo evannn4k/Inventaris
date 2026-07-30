@@ -5,28 +5,24 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\RoleController;
 use App\Http\Controllers\Auth\VerifyOtpController;
-
 use App\Http\Controllers\Category\CategoryController;
 use App\Http\Controllers\Category\CreateCategoryController;
 use App\Http\Controllers\Category\DeleteCategoryController;
 use App\Http\Controllers\Category\UpdateCategoryController;
-
 use App\Http\Controllers\Product\CreateProductController;
 use App\Http\Controllers\Product\DeleteProductController;
 use App\Http\Controllers\Product\ProductController;
 use App\Http\Controllers\Product\UpdateProductController;
-
 use App\Http\Controllers\Supplier\CreateSupplierController;
 use App\Http\Controllers\Supplier\DeleteSupplierController;
 use App\Http\Controllers\Supplier\SupplierController;
 use App\Http\Controllers\Supplier\UpdateSupplierController;
-
 use App\Http\Controllers\Transaction\CreateTransactionController;
-
+use App\Http\Controllers\Transaction\DeleteTransactionController;
+use App\Http\Controllers\Transaction\TransactionController;
 use App\Http\Controllers\User\DeleteUserController;
 use App\Http\Controllers\User\UpdateUserController;
 use App\Http\Controllers\User\UserController;
-
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {})->name('login');
@@ -52,8 +48,11 @@ Route::group(['middleware' => 'auth:api'], function () {
     });
 
     Route::group(['prefix' => '/transaction', 'middleware' => 'permission:module.transaction'], function () {
+        Route::get('/', [TransactionController::class, 'index']);
+        Route::get('{id}', [TransactionController::class, 'show']);
+
         Route::post('/', CreateTransactionController::class);
-        // Route::delete('{id}', DeleteTransactionController::class);
+        Route::delete('{id}', DeleteTransactionController::class);
     });
 
     Route::group(['prefix' => '/product', 'middleware' => 'permission:module.product'], function () {
