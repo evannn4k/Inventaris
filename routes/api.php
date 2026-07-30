@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -46,6 +47,8 @@ Route::group(['middleware' => 'auth:api'], function () {
         Route::get("/role", [RoleController::class, 'role']);
         Route::put("/role/{id}/update", [RoleController::class, 'update']);
     });
+
+    Route::get('/dashboard', DashboardController::class)->middleware('permission:module.dashboard');
 
     Route::group(['prefix' => '/transaction', 'middleware' => 'permission:module.transaction'], function () {
         Route::get('/', [TransactionController::class, 'index']);
